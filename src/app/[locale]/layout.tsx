@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { ThemeStyle } from "@/components/theme-style";
 import { siteConfig } from "@/config/site";
 import { env } from "@/lib/env";
@@ -141,6 +142,9 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={mensagensPublicas}>
           {children}
         </NextIntlClientProvider>
+        {/* Vercel Web Analytics: conta visitas e páginas vistas. O script só existe
+            no deploy da Vercel (em localhost responde 404, sem efeito). */}
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );
